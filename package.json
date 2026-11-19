@@ -1,0 +1,8 @@
+{
+  "name": "sorrows",
+  "version": "0.0.1",
+  "description": "A system-neutral TTRPG oracle deck designed to generate ominous slow-burning disaster for your narratives.",
+  "type": "module",
+  "scripts": {
+  }
+}
