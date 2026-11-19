@@ -7,6 +7,9 @@
 		"check": "biome check --write",
 		"test": "node --test"
 	},
+	"dependencies": {
+		"js-yaml": "^5.5.0"
+	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.8"
 	}
