@@ -24,14 +24,14 @@ function getRandomInt(min, max) {
  *
  * @param {number} maximum The largest index available to be drawn.
  * @param {Array<number>} exclusions A list of excluded indices. These are guaranteed to never be returned. It defaults to an empty list, meaning nothing is excluded.
- * @returns {number} A number between 0 and `maximum` (0<=result<=maximum)
+ * @returns {number} A number between 0 and `maximum` (0<=result<maximum)
  */
 export function getRandomIndexWithExclusions(maximum, exclusions = []) {
 	let drawn;
 	let attempts = 0;
 
 	do {
-		drawn = getRandomInt(0, maximum + 1);
+		drawn = getRandomInt(0, maximum);
 
 		attempts++;
 		if (attempts > MAXIMUM_ATTEMPTS) {
