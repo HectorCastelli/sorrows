@@ -5,7 +5,7 @@ import { DEFAULT_LOCALE, loadDataForLocale } from "../../lib/loader.js";
 
 const defaultData = loadDataForLocale(DEFAULT_LOCALE);
 
-test("the default locale has the correct length", () => {
+test("the default locale is correct", () => {
 	test("there are 52 unique prophecies", (t) => {
 		t.assert.deepEqual(
 			defaultData.prophecies.length,
@@ -28,6 +28,12 @@ test("the default locale has the correct length", () => {
 			new Set(defaultData.subjects).size,
 		);
 		t.assert.deepEqual(defaultData.qualifiers.length, 52);
+	});
+
+	test("all prophecies have at least 1 placeholder", (t) => {
+		for (const prophecy of defaultData.prophecies) {
+			t.assert.ok(Array.from(prophecy.matchAll(/\[(S|Q)\]/gi)).length > 0);
+		}
 	});
 });
 
