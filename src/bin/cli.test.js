@@ -1,10 +1,11 @@
 import { mock, test } from "node:test";
+import { DEFAULT_LOCALE } from "../lib/loader.js";
 import { CLI, parseArguments } from "./cli.js";
 
 test("it parses arguments correctly", (t) => {
 	t.assert.deepEqual(parseArguments([]), { locale: undefined });
 	t.assert.deepEqual(parseArguments(["--locale"]), { locale: undefined });
-	t.assert.deepEqual(parseArguments(["--locale", "en"]), { locale: "en" });
+	t.assert.deepEqual(parseArguments(["--locale", "abc"]), { locale: "abc" });
 });
 
 test("it ignores irrelevant arguments", (t) => {
@@ -14,14 +15,14 @@ test("it ignores irrelevant arguments", (t) => {
 });
 
 test("it handles locales correctly", () => {
-	test('it defaults to the "en" locale', (t) => {
+	test("it defaults to the correct locale", (t) => {
 		const mockLoader = mock.fn(() => {});
 		t.assert.doesNotThrow(() => {
 			new CLI(undefined, { dataLoader: mockLoader });
 		});
 
 		t.assert.equal(mockLoader.mock.callCount(), 1);
-		t.assert.deepEqual(mockLoader.mock.calls[0].arguments, ["en"]); // Default to "en"
+		t.assert.deepEqual(mockLoader.mock.calls[0].arguments, [DEFAULT_LOCALE]);
 	});
 
 	test("it forwards the provided locale to the loader", (t) => {

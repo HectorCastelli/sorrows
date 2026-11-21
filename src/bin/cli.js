@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { fileURLToPath } from "node:url";
-import { loadDataForLocale } from "../lib/loader.js";
+import { DEFAULT_LOCALE, loadDataForLocale } from "../lib/loader.js";
 import { SorrowsOracle } from "../lib/oracle.js";
 
 export class CLI {
@@ -15,7 +15,7 @@ export class CLI {
 	 * @param {typeof SorrowsOracle} constructorOptions.oracle The oracle generator class
 	 */
 	constructor(
-		locale = "en",
+		locale = DEFAULT_LOCALE,
 		// Arguments used for dependency injection, defaults empty to use defaults
 		{ dataLoader = loadDataForLocale, oracle } = {},
 	) {
