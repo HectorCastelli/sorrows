@@ -6,15 +6,27 @@ import { DEFAULT_LOCALE, loadDataForLocale } from "../../lib/loader.js";
 const defaultData = loadDataForLocale(DEFAULT_LOCALE);
 
 test("the default locale has the correct length", () => {
-	test("there are 52 prophecies", (t) => {
+	test("there are 52 unique prophecies", (t) => {
+		t.assert.deepEqual(
+			defaultData.prophecies.length,
+			new Set(defaultData.prophecies).size,
+		);
 		t.assert.deepEqual(defaultData.prophecies.length, 52);
 	});
 
-	test("there are 104 subjects", (t) => {
+	test("there are 104 unique subjects", (t) => {
+		t.assert.deepEqual(
+			defaultData.subjects.length,
+			new Set(defaultData.subjects).size,
+		);
 		t.assert.deepEqual(defaultData.subjects.length, 52);
 	});
 
-	test("there are 104 qualifiers", (t) => {
+	test("there are 104 unique qualifiers", (t) => {
+		t.assert.deepEqual(
+			defaultData.subjects.length,
+			new Set(defaultData.subjects).size,
+		);
 		t.assert.deepEqual(defaultData.qualifiers.length, 52);
 	});
 });
