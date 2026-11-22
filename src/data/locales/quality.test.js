@@ -19,7 +19,7 @@ test("the default locale is correct", () => {
 			defaultData.subjects.length,
 			new Set(defaultData.subjects).size,
 		);
-		t.assert.deepEqual(defaultData.subjects.length, 52);
+		t.assert.deepEqual(defaultData.subjects.length, 104);
 	});
 
 	test("there are 104 unique qualifiers", (t) => {
@@ -27,7 +27,7 @@ test("the default locale is correct", () => {
 			defaultData.subjects.length,
 			new Set(defaultData.subjects).size,
 		);
-		t.assert.deepEqual(defaultData.qualifiers.length, 52);
+		t.assert.deepEqual(defaultData.qualifiers.length, 104);
 	});
 
 	test("all prophecies have at least 1 placeholder", (t) => {
