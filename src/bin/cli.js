@@ -40,16 +40,26 @@ export function parseArguments(argv = process.argv.slice(2)) {
 	const localeIndex = argv.indexOf("--locale");
 	const locale = localeIndex !== -1 ? argv.at(localeIndex + 1) : undefined;
 
+	const countIndex = argv.indexOf("--count");
+	let count = 1;
+	if (countIndex !== -1 && argv.at(countIndex + 1)) {
+		count = Number.parseInt(argv.at(countIndex + 1), 10);
+	}
 	return {
 		locale,
+		count,
 	};
 }
 
 // if executed and not imported, run the CLI and parse args
 if (process.argv?.at(1) === fileURLToPath(import.meta.url)) {
-	const { locale } = parseArguments();
+	const { locale, count } = parseArguments();
 
 	const cli = new CLI(locale);
 
-	console.log(cli.getProphecy());
+	Array(count)
+		.fill()
+		.forEach(() => {
+			console.log(cli.getProphecy());
+		});
 }

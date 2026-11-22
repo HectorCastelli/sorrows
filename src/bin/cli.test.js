@@ -3,14 +3,33 @@ import { DEFAULT_LOCALE } from "../lib/loader.js";
 import { CLI, parseArguments } from "./cli.js";
 
 test("it parses arguments correctly", (t) => {
-	t.assert.deepEqual(parseArguments([]), { locale: undefined });
-	t.assert.deepEqual(parseArguments(["--locale"]), { locale: undefined });
-	t.assert.deepEqual(parseArguments(["--locale", "abc"]), { locale: "abc" });
+	t.assert.deepEqual(parseArguments([]), { locale: undefined, count: 1 });
+	t.assert.deepEqual(parseArguments(["--locale"]), {
+		locale: undefined,
+		count: 1,
+	});
+	t.assert.deepEqual(parseArguments(["--locale", "abc"]), {
+		locale: "abc",
+		count: 1,
+	});
+	t.assert.deepEqual(parseArguments(["--count"]), {
+		locale: undefined,
+		count: 1,
+	});
+	t.assert.deepEqual(parseArguments(["--count", "3"]), {
+		locale: undefined,
+		count: 3,
+	});
+	t.assert.deepEqual(parseArguments(["--locale", "abc", "--count", "3"]), {
+		locale: "abc",
+		count: 3,
+	});
 });
 
 test("it ignores irrelevant arguments", (t) => {
 	t.assert.deepEqual(parseArguments(["--invalid", "--test"]), {
 		locale: undefined,
+		count: 1,
 	});
 });
 
